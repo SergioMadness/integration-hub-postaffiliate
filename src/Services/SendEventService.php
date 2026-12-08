@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Services;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Services;
 
 use professionalweb\IntegrationHub\Postaffiliate\Models\NewEventOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;
@@ -11,9 +15,6 @@ use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\Subsys
 class SendEventService implements NewEventSubsystem
 {
 
-    /**
-     * @var PartnerBoxService
-     */
     private PartnerBoxService $partnerBoxService;
 
     public function __construct(PartnerBoxService $partnerBoxService)
@@ -23,10 +24,6 @@ class SendEventService implements NewEventSubsystem
 
     /**
      * Set options with values
-     *
-     * @param ProcessOptions $options
-     *
-     * @return Subsystem
      */
     public function setProcessOptions(ProcessOptions $options): Subsystem
     {
@@ -35,10 +32,23 @@ class SendEventService implements NewEventSubsystem
         return $this;
     }
 
+    public function getPartnerBoxService(): PartnerBoxService
+    {
+        return $this->partnerBoxService;
+    }
+
+    /**
+     * @return $this
+     */
+    public function setPartnerBoxService(PartnerBoxService $partnerBoxService): self
+    {
+        $this->partnerBoxService = $partnerBoxService;
+
+        return $this;
+    }
+
     /**
      * Get available options
-     *
-     * @return SubsystemOptions
      */
     public function getAvailableOptions(): SubsystemOptions
     {
@@ -47,35 +57,11 @@ class SendEventService implements NewEventSubsystem
 
     /**
      * Process event data
-     *
-     * @param EventData $eventData
-     *
-     * @return EventData
      */
     public function process(EventData $eventData): EventData
     {
         $this->getPartnerBoxService()->sendEvent($eventData->getData());
 
         return $eventData;
-    }
-
-    /**
-     * @return PartnerBoxService
-     */
-    public function getPartnerBoxService(): PartnerBoxService
-    {
-        return $this->partnerBoxService;
-    }
-
-    /**
-     * @param PartnerBoxService $partnerBoxService
-     *
-     * @return $this
-     */
-    public function setPartnerBoxService(PartnerBoxService $partnerBoxService): self
-    {
-        $this->partnerBoxService = $partnerBoxService;
-
-        return $this;
     }
 }

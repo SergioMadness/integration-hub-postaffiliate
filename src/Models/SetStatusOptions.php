@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Models;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Models;
 
 /**
  * Subsystem options
@@ -10,21 +14,17 @@ class SetStatusOptions extends NewEventOptions
 
     /**
      * Get available fields for mapping
-     *
-     * @return array
      */
     public function getAvailableFields(): array
     {
         return [
             'transaction_id' => 'transaction_id',
-            'status'         => 'status',
+            'status' => 'status',
         ];
     }
 
     /**
      * Get array fields, that subsystem generates
-     *
-     * @return array
      */
     public function getAvailableOutFields(): array
     {

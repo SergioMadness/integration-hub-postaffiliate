@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Models;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Models;
 
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\SubsystemOptions;
 
@@ -12,32 +16,28 @@ class NewEventOptions implements SubsystemOptions
 
     /**
      * Get available fields for mapping
-     *
-     * @return array
      */
     public function getAvailableFields(): array
     {
         return [
-            'amount'       => 'Amount',
-            'email'        => 'E-mail',
-            'order_id'     => 'Order ID',
-            'product_id'   => 'Product ID',
-            'data1'        => 'Data 1',
-            'data2'        => 'Data 2',
-            'data3'        => 'Data 3',
-            'data4'        => 'Data 4',
-            'data5'        => 'Data 5',
+            'amount' => 'Amount',
+            'email' => 'E-mail',
+            'order_id' => 'Order ID',
+            'product_id' => 'Product ID',
+            'data1' => 'Data 1',
+            'data2' => 'Data 2',
+            'data3' => 'Data 3',
+            'data4' => 'Data 4',
+            'data5' => 'Data 5',
             'affiliate_id' => 'Affiliate id',
-            'banner_id'    => 'Banner id',
-            'campaign_id'  => 'Campaign id',
-            'channel_id'   => 'Channel id',
+            'banner_id' => 'Banner id',
+            'campaign_id' => 'Campaign id',
+            'channel_id' => 'Channel id',
         ];
     }
 
     /**
      * Get service settings
-     *
-     * @return array
      */
     public function getOptions(): array
     {
@@ -46,15 +46,15 @@ class NewEventOptions implements SubsystemOptions
                 'name' => 'Url сервиса',
                 'type' => 'string',
             ],
-            'sale_url'   => [
+            'sale_url' => [
                 'name' => 'Sales url',
                 'type' => 'string',
             ],
-            'login'      => [
+            'login' => [
                 'name' => 'Логин',
                 'type' => 'string',
             ],
-            'password'   => [
+            'password' => [
                 'name' => 'Пароль',
                 'type' => 'password',
             ],
@@ -71,8 +71,6 @@ class NewEventOptions implements SubsystemOptions
 
     /**
      * Get array fields, that subsystem generates
-     *
-     * @return array
      */
     public function getAvailableOutFields(): array
     {

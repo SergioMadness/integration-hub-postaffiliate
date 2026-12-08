@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Providers;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use professionalweb\IntegrationHub\Postaffiliate\Models\NewEventOptions;
@@ -23,7 +27,7 @@ class PostaffiliateProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'IntegrationHubPostaffiliate');
+        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'IntegrationHubPostaffiliate');
 
         $this->app->booted(static function () {
             /** @var SubsystemPool $pool */

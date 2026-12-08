@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Services;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Services;
 
 use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxIntegrationService;
 use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxService as IPartnerBoxService;
@@ -9,14 +13,8 @@ use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxService as
  */
 class PartnerBoxService implements IPartnerBoxService
 {
-    /**
-     * @var PartnerBoxIntegrationService
-     */
     private PartnerBoxIntegrationService $integrationService;
 
-    /**
-     * @var string
-     */
     private string $eventName;
 
     public function __construct(PartnerBoxIntegrationService $partnerBoxIntegrationService)
@@ -26,10 +24,6 @@ class PartnerBoxService implements IPartnerBoxService
 
     /**
      * Send event
-     *
-     * @param array $data
-     *
-     * @return string
      */
     public function sendEvent(array $data): string
     {
@@ -40,68 +34,7 @@ class PartnerBoxService implements IPartnerBoxService
     }
 
     /**
-     * Get event
-     *
-     * @param string $orderId
-     *
-     * @return array
-     */
-    public function getEvent(string $orderId): array
-    {
-        $response = $this->getIntegrationService()
-            ->getEvent($orderId);
-
-        return $response;
-    }
-
-    /**
-     * Approve transaction
-     *
-     * @param string $transactionId
-     */
-    public function approveTransaction(string $transactionId): void
-    {
-        $this->getIntegrationService()->setTransactionStatus($transactionId, PartnerBoxIntegrationService::STATUS_APPROVED);
-    }
-
-    /**
-     * Decline transaction
-     *
-     * @param string $transactionId
-     */
-    public function declineTransaction(string $transactionId): void
-    {
-        $this->getIntegrationService()->setTransactionStatus($transactionId, PartnerBoxIntegrationService::STATUS_DECLINED);
-    }
-
-    /**
-     * Set status to transaction
-     *
-     * @param string $transactionId
-     * @param string $transactionStatus
-     */
-    public function setTransactionStatus(string $transactionId, string $transactionStatus): void
-    {
-        $this->getIntegrationService()->setTransactionStatus($transactionId, $transactionStatus);
-    }
-
-    /**
-     * Update event
-     *
-     * @param string $transactionId
-     * @param array  $data
-     */
-    public function updateEvent(string $transactionId, array $data): void
-    {
-        $this->getIntegrationService()->updateEvent($transactionId, $data);
-    }
-
-    //<editor-fold desc="Getters and setters" defaultstate="collapsed">
-
-    /**
      * Get integration service
-     *
-     * @return PartnerBoxIntegrationService
      */
     public function getIntegrationService(): PartnerBoxIntegrationService
     {
@@ -110,8 +43,6 @@ class PartnerBoxService implements IPartnerBoxService
 
     /**
      * Set integration service
-     *
-     * @param PartnerBoxIntegrationService $integrationService
      *
      * @return $this
      */
@@ -122,10 +53,68 @@ class PartnerBoxService implements IPartnerBoxService
         return $this;
     }
 
+    public function getEventName(): string
+    {
+        return $this->eventName;
+    }
+
+    /**
+     * @return $this
+     */
+    public function setEventName(string $eventName): self
+    {
+        $this->eventName = $eventName;
+
+        return $this;
+    }
+
+    /**
+     * Get event
+     */
+    public function getEvent(string $orderId): array
+    {
+        $response = $this->getIntegrationService()
+            ->getEvent($orderId);
+
+        return $response;
+    }
+
+    //<editor-fold desc="Getters and setters" defaultstate="collapsed">
+
+    /**
+     * Approve transaction
+     */
+    public function approveTransaction(string $transactionId): void
+    {
+        $this->getIntegrationService()->setTransactionStatus($transactionId, PartnerBoxIntegrationService::STATUS_APPROVED);
+    }
+
+    /**
+     * Set status to transaction
+     */
+    public function setTransactionStatus(string $transactionId, string $transactionStatus): void
+    {
+        $this->getIntegrationService()->setTransactionStatus($transactionId, $transactionStatus);
+    }
+
+    /**
+     * Decline transaction
+     */
+    public function declineTransaction(string $transactionId): void
+    {
+        $this->getIntegrationService()->setTransactionStatus($transactionId, PartnerBoxIntegrationService::STATUS_DECLINED);
+    }
+
+    /**
+     * Update event
+     */
+    public function updateEvent(string $transactionId, array $data): void
+    {
+        $this->getIntegrationService()->updateEvent($transactionId, $data);
+    }
+
     /**
      * Set service settings
-     *
-     * @param array $settings
      *
      * @return $this
      */
@@ -141,26 +130,6 @@ class PartnerBoxService implements IPartnerBoxService
             }
         }
         $this->setIntegrationService($newIntegrationService);
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getEventName(): string
-    {
-        return $this->eventName;
-    }
-
-    /**
-     * @param string $eventName
-     *
-     * @return $this
-     */
-    public function setEventName(string $eventName): self
-    {
-        $this->eventName = $eventName;
 
         return $this;
     }

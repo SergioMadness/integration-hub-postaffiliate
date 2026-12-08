@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Interfaces;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Interfaces;
 
 /**
  * Interface for service for integration with partner box
@@ -24,27 +28,17 @@ interface PartnerBoxIntegrationService
     /**
      * Send event
      *
-     * @param string $eventName
-     * @param array  $data
-     *
      * @return mixed
      */
     public function sendEvent(string $eventName, array $data);
 
     /**
      * Get event by order id
-     *
-     * @param string $orderId
-     *
-     * @return array
      */
     public function getEvent(string $orderId): array;
 
     /**
      * Set status to transaction
-     *
-     * @param string $orderId
-     * @param string     $status
      *
      * @return mixed
      */
@@ -52,11 +46,6 @@ interface PartnerBoxIntegrationService
 
     /**
      * Update order
-     *
-     * @param string $orderId
-     * @param array  $data
-     *
-     * @return bool
      */
     public function updateEvent(string $orderId, array $data): bool;
 }

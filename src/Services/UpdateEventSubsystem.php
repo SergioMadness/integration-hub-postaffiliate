@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Services;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Services;
 
 use professionalweb\IntegrationHub\Postaffiliate\Models\UpdateEventOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;
@@ -14,9 +18,6 @@ use professionalweb\IntegrationHub\Postaffiliate\Interfaces\UpdateEventSubsystem
 class UpdateEventSubsystem implements IUpdateEventSubsystem
 {
 
-    /**
-     * @var PartnerBoxService
-     */
     private PartnerBoxService $partnerBoxService;
 
     public function __construct(PartnerBoxService $partnerBoxService)
@@ -26,14 +27,25 @@ class UpdateEventSubsystem implements IUpdateEventSubsystem
 
     /**
      * Set options with values
-     *
-     * @param ProcessOptions $options
-     *
-     * @return Subsystem
      */
     public function setProcessOptions(ProcessOptions $options): Subsystem
     {
         $this->getPartnerBoxService()->setSettings($options->getOptions());
+
+        return $this;
+    }
+
+    public function getPartnerBoxService(): PartnerBoxService
+    {
+        return $this->partnerBoxService;
+    }
+
+    /**
+     * @return $this
+     */
+    public function setPartnerBoxService(PartnerBoxService $partnerBoxService): self
+    {
+        $this->partnerBoxService = $partnerBoxService;
 
         return $this;
     }
@@ -50,10 +62,6 @@ class UpdateEventSubsystem implements IUpdateEventSubsystem
 
     /**
      * Process event data
-     *
-     * @param EventData $eventData
-     *
-     * @return EventData
      */
     public function process(EventData $eventData): EventData
     {
@@ -64,25 +72,5 @@ class UpdateEventSubsystem implements IUpdateEventSubsystem
         }
 
         return $eventData;
-    }
-
-    /**
-     * @return PartnerBoxService
-     */
-    public function getPartnerBoxService(): PartnerBoxService
-    {
-        return $this->partnerBoxService;
-    }
-
-    /**
-     * @param PartnerBoxService $partnerBoxService
-     *
-     * @return $this
-     */
-    public function setPartnerBoxService(PartnerBoxService $partnerBoxService): self
-    {
-        $this->partnerBoxService = $partnerBoxService;
-
-        return $this;
     }
 }

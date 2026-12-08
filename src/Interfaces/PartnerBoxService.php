@@ -1,11 +1,13 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Interfaces;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Interfaces;
 
 interface PartnerBoxService
 {
     /**
      * Set service settings
-     *
-     * @param array $settings
      *
      * @return $this
      */
@@ -13,49 +15,31 @@ interface PartnerBoxService
 
     /**
      * Send event
-     *
-     * @param array $data
-     *
-     * @return string
      */
     public function sendEvent(array $data): string;
 
     /**
      * Get event by orderId
-     *
-     * @param string $orderId
-     *
-     * @return array
      */
     public function getEvent(string $orderId): array;
 
     /**
      * Approve transaction
-     *
-     * @param string $transactionId
      */
     public function approveTransaction(string $transactionId): void;
 
     /**
      * Decline transaction
-     *
-     * @param string $transactionId
      */
     public function declineTransaction(string $transactionId): void;
 
     /**
      * Set status to transaction
-     *
-     * @param string $transactionId
-     * @param string $transactionStatus
      */
     public function setTransactionStatus(string $transactionId, string $transactionStatus): void;
 
     /**
      * Update event
-     *
-     * @param string $transactionId
-     * @param array  $data
      */
     public function updateEvent(string $transactionId, array $data): void;
 }

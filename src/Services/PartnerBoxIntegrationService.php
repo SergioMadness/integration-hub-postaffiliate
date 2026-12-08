@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Services;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Services;
 
 use professionalweb\IntegrationHub\Postaffiliate\Exceptions\WrongCredentialsException;
 use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxIntegrationService as IPartnerBoxIntegrationService;
@@ -9,134 +13,24 @@ use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxIntegratio
  */
 class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
 {
-    /**
-     * @var \Gpf_Api_Session
-     */
     private \Gpf_Api_Session $session;
 
-    /**
-     * @var string
-     */
     private string $serverUrl;
 
-    /**
-     * @var string
-     */
     private string $saleUrl;
 
-    /**
-     * @var string
-     */
     private string $login;
 
-    /**
-     * @var string
-     */
     private string $password;
 
-    /**
-     * @var string
-     */
     private string $visitorId;
 
-    /**
-     * @var \Pap_Api_SaleTracker
-     */
     private \Pap_Api_SaleTracker $saleTracker;
 
-    /**
-     * @var string
-     */
     private string $accountId;
 
     /**
-     * Create session
-     *
-     * @return \Gpf_Api_Session
-     * @throws WrongCredentialsException
-     */
-    protected function createSession(): \Gpf_Api_Session
-    {
-        if ($this->session === null) {
-            $this->session = new \Gpf_Api_Session($this->getServerUrl());
-            if (!$this->session->login($this->getLogin(), $this->getPassword())) {
-                throw new WrongCredentialsException();
-            }
-        }
-
-        return $this->session;
-    }
-
-    /**
-     * Create sale tracker
-     *
-     * @return \Pap_Api_SaleTracker
-     */
-    protected function createSaleTracker(): \Pap_Api_SaleTracker
-    {
-        if ($this->saleTracker === null) {
-            $this->saleTracker = new \Pap_Api_SaleTracker($this->getSaleUrl());
-            $this->saleTracker->setAccountId($this->getAccountId());
-            $this->saleTracker->setVisitorId($this->getVisitorId());
-        }
-
-        return $this->saleTracker;
-    }
-
-    /**
-     * Send event
-     *
-     * @param string $eventName
-     * @param array  $data
-     *
-     * @return mixed
-     */
-    public function sendEvent(string $eventName, array $data)
-    {
-        $saleTracker = $this->createSaleTracker();
-        $action = $saleTracker->createAction($eventName);
-        foreach ($data as $param => $value) {
-            $methodName = 'set' . studly_case($param);
-            if (method_exists($action, $methodName)) {
-                $action->$methodName($value);
-            } elseif (method_exists($saleTracker, $methodName)) {
-                $saleTracker->$methodName($value);
-            } elseif (method_exists($this, $methodName)) {
-                $this->$methodName($value);
-            }
-        }
-
-        $saleTracker->register();
-
-        return true;
-    }
-
-    /**
-     * Get event by order id
-     *
-     * @param string $orderId
-     *
-     * @return array
-     * @throws WrongCredentialsException
-     */
-    public function getEvent(string $orderId): array
-    {
-        $request = new \Pap_Api_TransactionsGrid($this->createSession());
-        $request->addFilter('orderid', \Gpf_Data_Filter::EQUALS, $orderId);
-        $request->sendNow();
-        $grid = $request->getGrid();
-        $recordSet = $grid->getRecordset();
-
-        $rec = $recordSet->get(0);
-
-        return $rec !== null ? $rec->getAttributes() : [];
-    }
-
-    /**
      * Set status to transaction
-     *
-     * @param string $orderId
-     * @param string $status
      *
      * @return mixed
      * @throws WrongCredentialsException
@@ -151,10 +45,6 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
     /**
      * Update order
      *
-     * @param string $orderId
-     * @param array  $data
-     *
-     * @return bool
      * @throws WrongCredentialsException
      */
     public function updateEvent(string $orderId, array $data): bool
@@ -183,20 +73,39 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
         return $this->sendEvent('', $data);
     }
 
-    //<editor-fold desc="Getters and setters" defaultstate="collapsed">
+    /**
+     * Get event by order id
+     *
+     * @throws WrongCredentialsException
+     */
+    public function getEvent(string $orderId): array
+    {
+        $request = new \Pap_Api_TransactionsGrid($this->createSession());
+        $request->addFilter('orderid', \Gpf_Data_Filter::EQUALS, $orderId);
+        $request->sendNow();
+        $grid = $request->getGrid();
+        $recordSet = $grid->getRecordset();
+
+        $rec = $recordSet->get(0);
+
+        return $rec !== null ? $rec->getAttributes() : [];
+    }
 
     /**
-     * Set server url
+     * Create session
      *
-     * @param string $url
-     *
-     * @return $this
+     * @throws WrongCredentialsException
      */
-    public function setServerUrl(string $url): IPartnerBoxIntegrationService
+    protected function createSession(): \Gpf_Api_Session
     {
-        $this->serverUrl = $url;
+        if ($this->session === null) {
+            $this->session = new \Gpf_Api_Session($this->getServerUrl());
+            if (!$this->session->login($this->getLogin(), $this->getPassword())) {
+                throw new WrongCredentialsException();
+            }
+        }
 
-        return $this;
+        return $this->session;
     }
 
     /**
@@ -210,18 +119,18 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
     }
 
     /**
-     * Set login
-     *
-     * @param string $login
+     * Set server url
      *
      * @return $this
      */
-    public function setLogin(string $login): IPartnerBoxIntegrationService
+    public function setServerUrl(string $url): IPartnerBoxIntegrationService
     {
-        $this->login = $login;
+        $this->serverUrl = $url;
 
         return $this;
     }
+
+    //<editor-fold desc="Getters and setters" defaultstate="collapsed">
 
     /**
      * Get login
@@ -234,15 +143,13 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
     }
 
     /**
-     * Set password
-     *
-     * @param string $password
+     * Set login
      *
      * @return $this
      */
-    public function setPassword(string $password): IPartnerBoxIntegrationService
+    public function setLogin(string $login): IPartnerBoxIntegrationService
     {
-        $this->password = $password;
+        $this->login = $login;
 
         return $this;
     }
@@ -258,27 +165,62 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
     }
 
     /**
-     * Set visitor's ID
+     * Send event
      *
-     * @param mixed $visitorId
-     *
-     * @return $this
+     * @return mixed
      */
-    public function setVisitorId($visitorId): IPartnerBoxIntegrationService
+    public function sendEvent(string $eventName, array $data)
     {
-        $this->visitorId = $visitorId;
+        $saleTracker = $this->createSaleTracker();
+        $action = $saleTracker->createAction($eventName);
+        foreach ($data as $param => $value) {
+            $methodName = 'set' . studly_case($param);
+            if (method_exists($action, $methodName)) {
+                $action->$methodName($value);
+            } elseif (method_exists($saleTracker, $methodName)) {
+                $saleTracker->$methodName($value);
+            } elseif (method_exists($this, $methodName)) {
+                $this->$methodName($value);
+            }
+        }
 
-        return $this;
+        $saleTracker->register();
+
+        return true;
     }
 
     /**
-     * Get visitor's ID
-     *
-     * @return int|string
+     * Create sale tracker
      */
-    public function getVisitorId()
+    protected function createSaleTracker(): \Pap_Api_SaleTracker
     {
-        return $this->visitorId;
+        if ($this->saleTracker === null) {
+            $this->saleTracker = new \Pap_Api_SaleTracker($this->getSaleUrl());
+            $this->saleTracker->setAccountId($this->getAccountId());
+            $this->saleTracker->setVisitorId($this->getVisitorId());
+        }
+
+        return $this->saleTracker;
+    }
+
+    /**
+     * Get sale url
+     */
+    public function getSaleUrl(): string
+    {
+        return $this->saleUrl;
+    }
+
+    /**
+     * Set sale url
+     *
+     * @return $this
+     */
+    public function setSaleUrl(string $saleUrl): self
+    {
+        $this->saleUrl = $saleUrl;
+
+        return $this;
     }
 
     /**
@@ -306,25 +248,37 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
     }
 
     /**
-     * Get sale url
+     * Get visitor's ID
      *
-     * @return string
+     * @return int|string
      */
-    public function getSaleUrl(): string
+    public function getVisitorId()
     {
-        return $this->saleUrl;
+        return $this->visitorId;
     }
 
     /**
-     * Set sale url
+     * Set visitor's ID
      *
-     * @param string $saleUrl
+     * @param mixed $visitorId
      *
      * @return $this
      */
-    public function setSaleUrl(string $saleUrl): self
+    public function setVisitorId($visitorId): IPartnerBoxIntegrationService
     {
-        $this->saleUrl = $saleUrl;
+        $this->visitorId = $visitorId;
+
+        return $this;
+    }
+
+    /**
+     * Set password
+     *
+     * @return $this
+     */
+    public function setPassword(string $password): IPartnerBoxIntegrationService
+    {
+        $this->password = $password;
 
         return $this;
     }

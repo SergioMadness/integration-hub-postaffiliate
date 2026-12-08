@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\Postaffiliate\Models;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\Postaffiliate\Models;
 
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\SubsystemOptions;
 
@@ -12,8 +16,6 @@ class GetEventOptions implements SubsystemOptions
 
     /**
      * Get available fields for mapping
-     *
-     * @return array
      */
     public function getAvailableFields(): array
     {
@@ -24,8 +26,6 @@ class GetEventOptions implements SubsystemOptions
 
     /**
      * Get service settings
-     *
-     * @return array
      */
     public function getOptions(): array
     {
@@ -34,15 +34,15 @@ class GetEventOptions implements SubsystemOptions
                 'name' => 'Url сервиса',
                 'type' => 'string',
             ],
-            'sale_url'   => [
+            'sale_url' => [
                 'name' => 'Sales url',
                 'type' => 'string',
             ],
-            'login'      => [
+            'login' => [
                 'name' => 'Логин',
                 'type' => 'string',
             ],
-            'password'   => [
+            'password' => [
                 'name' => 'Пароль',
                 'type' => 'password',
             ],
@@ -59,16 +59,14 @@ class GetEventOptions implements SubsystemOptions
 
     /**
      * Get array fields, that subsystem generates
-     *
-     * @return array
      */
     public function getAvailableOutFields(): array
     {
         return [
-            'refid'      => 'Affiliate id',
-            'bannerid'   => 'Banner id',
+            'refid' => 'Affiliate id',
+            'bannerid' => 'Banner id',
             'campaignid' => 'Campaign id',
-            'channel'    => 'Channel id',
+            'channel' => 'Channel id',
         ];
     }
 }
