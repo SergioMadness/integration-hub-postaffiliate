@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace professionalweb\IntegrationHub\Postaffiliate\Services;
 
+use Illuminate\Support\Str;
 use professionalweb\IntegrationHub\Postaffiliate\Exceptions\WrongCredentialsException;
 use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxIntegrationService as IPartnerBoxIntegrationService;
 
@@ -13,21 +14,21 @@ use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxIntegratio
  */
 class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
 {
-    private \Gpf_Api_Session $session;
+    private ?\Gpf_Api_Session $session = null;
 
-    private string $serverUrl;
+    private string $serverUrl = '';
 
-    private string $saleUrl;
+    private string $saleUrl = '';
 
-    private string $login;
+    private string $login = '';
 
-    private string $password;
+    private string $password = '';
 
-    private string $visitorId;
+    private string $visitorId = '';
 
-    private \Pap_Api_SaleTracker $saleTracker;
+    private ?\Pap_Api_SaleTracker $saleTracker = null;
 
-    private string $accountId;
+    private string $accountId = '';
 
     /**
      * Set status to transaction
@@ -56,7 +57,7 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
                 $sale->setTransid($event['id']);
                 if ($sale->load()) {
                     foreach ($data as $param => $value) {
-                        $methodName = 'set' . studly_case($param);
+                        $methodName = 'set' . Str::studly($param);
                         if (method_exists($sale, $methodName)) {
                             $sale->$methodName($value);
                         }
@@ -174,7 +175,7 @@ class PartnerBoxIntegrationService implements IPartnerBoxIntegrationService
         $saleTracker = $this->createSaleTracker();
         $action = $saleTracker->createAction($eventName);
         foreach ($data as $param => $value) {
-            $methodName = 'set' . studly_case($param);
+            $methodName = 'set' . Str::studly($param);
             if (method_exists($action, $methodName)) {
                 $action->$methodName($value);
             } elseif (method_exists($saleTracker, $methodName)) {

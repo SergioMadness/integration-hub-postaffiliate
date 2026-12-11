@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace professionalweb\IntegrationHub\Postaffiliate\Services;
 
+use Illuminate\Support\Str;
 use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxIntegrationService;
 use professionalweb\IntegrationHub\Postaffiliate\Interfaces\PartnerBoxService as IPartnerBoxService;
 
@@ -122,7 +123,7 @@ class PartnerBoxService implements IPartnerBoxService
     {
         $newIntegrationService = app(PartnerBoxIntegrationService::class);
         foreach ($settings as $key => $value) {
-            $methodName = 'set' . camel_case($key);
+            $methodName = 'set' . Str::camel($key);
             if (method_exists($this, $methodName)) {
                 $this->$methodName($value);
             } elseif (method_exists($newIntegrationService, $methodName)) {
